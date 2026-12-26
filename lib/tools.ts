@@ -14,7 +14,18 @@ export type Tool = {
   placeholder: string;
   output: "video" | "image";
   acceptsImage: boolean;
+  referenceRequired?: boolean;
 };
+
+export const IMAGE_ASPECT_RATIOS = ["16:9", "21:9", "9:16", "1:1"] as const;
+export const VIDEO_ASPECT_RATIOS = ["16:9", "9:16"] as const;
+export const IMAGE_VARIATIONS = [1, 2, 4] as const;
+
+export function videoDurations(slug: ToolSlug): readonly number[] {
+  return slug === "ai-video" || slug === "short-drama" ? [4, 6, 8] : [5, 10];
+}
+
+export const MAX_REFERENCE_BYTES = 3 * 1024 * 1024;
 
 export const tools: Tool[] = [
   {
@@ -43,6 +54,7 @@ export const tools: Tool[] = [
     placeholder: "Camera pushes in slowly, hair moves in the wind, clouds drift behind",
     output: "video",
     acceptsImage: true,
+    referenceRequired: true,
   },
   {
     slug: "character-studio",
@@ -70,6 +82,7 @@ export const tools: Tool[] = [
     placeholder: "Trim the first two seconds, add a warm film grade, extend the final shot by three seconds",
     output: "video",
     acceptsImage: true,
+    referenceRequired: true,
   },
 ];
 
